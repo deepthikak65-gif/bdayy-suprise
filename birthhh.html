@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+
+<style>
+	html, body {
+  width: 100%;
+  height: 100%;
+}
+body{
+  margin:0;
+  font-family:Arial;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top left, rgba(128,0,255,0.6), transparent 50%),
+    radial-gradient(circle at bottom right, rgba(255,105,180,0.4), transparent 50%),
+    linear-gradient(135deg, #1a002b, #3a0066, #000);
+  background-size:200% 200%;
+  animation:bgGlow 12s ease-in-out infinite;
+  color:white;
+}
+@keyframes bgGlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+
+.scene{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex;}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:20px;
+  background:gold;
+  color:black;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+/* ENVELOPE */
+#envelope{
+  position:relative;
+  width:200px;
+  height:130px;
+  cursor:pointer;
+  perspective:800px;
+}
+.env-back{position:absolute;width:100%;height:100%;background:#fff;border-radius:6px;}
+.env-front{position:absolute;width:100%;height:100%;background:#f2f2f2;
+  clip-path:polygon(0 100%,50% 60%,100% 100%,100% 0,0 0);}
+.env-flap{
+  position:absolute;width:100%;height:100%;background:#fff;
+  clip-path:polygon(0 0,50% 60%,100% 0);
+  transform-origin:top;transition:transform .8s;
+}
+#envelope.open .env-flap{transform:rotateX(-180deg);}
+
+.msg{
+  display:none;
+  max-width:280px;
+  margin:10px;
+  background:rgba(0,0,0,.4);
+  padding:10px;
+  border-radius:10px;
+}
+#sparkles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.spark{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:fall linear infinite;
+  opacity:.9;
+}
+
+@keyframes fall{
+  from{
+    transform:translateY(-10vh);
+  }
+  to{
+    transform:translateY(110vh);
+  }
+}
+/* slideshow */
+.slide{display:none;width:220px;border-radius:15px;}
+
+#typingText{
+  max-width:90%;
+  font-family:'Great Vibes',cursive;
+  font-size:32px;
+  line-height:1.6;
+  color:#fff;
+  text-align:center;
+}
+
+
+canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scene {
+  z-index: 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" preload="auto" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div id="sparkles"></div>
+<div class="scene active" id="s1">
+  <h1>many more happy returns of the dayy rahhh bujjii kannaluuuu  🎂💖</h1>
+  <p>wishh uhhh the lotss of happiness for uhh rahh yedavaaaa✨</p>
+  <button onclick="next(2)">Click chyy  💌</button>
+</div>
+<script>
+const sp = document.getElementById("sparkles");
+
+for (let i = 0; i < 120; i++) {
+  let d = document.createElement("div");
+  d.className = "spark";
+  d.style.left = Math.random() * 100 + "vw";
+  d.style.top = Math.random() * -100 + "vh";   // start ABOVE screen
+  d.style.animationDelay = Math.random() * 5 + "s";
+  d.style.animationDuration = (3 + Math.random() * 5) + "s";
+  d.style.background = ["gold","hotpink","cyan","violet","lime","orange"]
+    [Math.floor(Math.random()*6)];
+  sp.appendChild(d);
+}
+// mobile music fix
+document.body.addEventListener("click", function () {
+  if (bgm.paused) {
+    bgm.play().catch(()=>{});
+  }
+}, { once: true });
+
+</script>
+
+<div class="scene" id="s2">
+  <h2>Secret Password 🔐</h2>
+  <h2>password kosam ni pellam ni aduguu</h2>
+  <input id="pass" type="password" placeholder="password enter karoo">
+  <button onclick="check()">openuuu click chy password enter chesii</button>
+</div>
+
+<div class="scene" id="s3">
+  <div id="envelope" onclick="openEnvelope()">
+    <div class="env-back"></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+  </div>
+  <p> envelope ni open chy💕</p>
+  <div class="msg">kannaaa!! happyy birthday kannaa😘❣edi niku natho 2nd bday nxt year kalustamo ledoo telidhuu kannaa bt chalaa istamm rah nv ante nakku 💖</div>
+  <div class="msg">tlsaa nannaa nitho okadithone nannaa nenu na la undedhi even intlo kuda anthala undaledhu nannaa nenuu bt nitho una cuz nv nenu okate anipistadi nannaa 🤍</div>
+  <div class="msg">i lovee youuuuu soooo muchhhh rahhh bujjiii kannaluuuuu ......miccchhhinggg uhhh sooo muchhhh kannaaaa💫💖</div>
+  <div class="msg">pelli chesukoo kannaa elanti bday's anniversary ani chalaa chesukovachuuu chare naaa...💍🌹</div>
+</div>
+<div class="scene" id="s3b">
+  <h2>One More Password 🔐</h2>
+  <p>inka okati cheppu 😏</p>
+  <input id="pass2" type="password" placeholder="enter second password">
+  <button onclick="check2()">Open Next 💖</button>
+</div>
+
+<div class="scene" id="s4">
+  <img src="bngrm.jpg" class="slide">
+  <img src="santhuu.jpg" class="slide">
+  <img src="santhu.jpg" class="slide">
+  <p id="photoText"></p>
+</div>
+
+<div class="scene" id="s5">
+  <img src="nnn.jpg" width="220">
+  <h1>Will You Marry Me? 💍</h1>
+  <button onclick="fireworks(); next(6)">Yes 💖</button>
+  <button onclick="next(6)">No 🥺</button>	
+</div>
+
+<div class="scene" id="s6">
+<div id="typingText">
+		kannaa bngrrmmm!!!!!first of all many more happy returns of the day na santhuu bngrmmm... nv hpy ga undali kannaaaa lyf mothamm aa hpy lyf lo nenu kuda oka part ayi undaliii...kannaa i lovee youu rahh😘💝bngrmm nv ante pichi rahh nakku enthala ante can't explainuuu kannaa bt chalaa ashalu unnai nitho nakku ninnu peli chesukovali nitho success avali nitho kids ni penchali nd innkaaa chalaa...bngrmmm chorryyy kannaa ninnu chalaa badha pettinaaa adi anthaa innka ee year lo vadhuuu kannaaa nv nenu mana premaa chaluuu alane undamm innnka unte madhyalo chinni chinni sarada godvaluu chare naa!!! once again happy birthday rahh bujji kannalluuuuu💗💘i love youuuuu sooooo muchhhhhhhhhhhh rahhh yedavaa na kodakaaaa ❤edi ni birthday 1st gift ede last gift anukoku innka unnai chala unnaii soo w8 and see ur girlfrienduuu planninguuuu❣😘️  
+    <br><br> itlu ni deepthikasanthoshh..💕💖
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const bgm=document.getElementById("bgm");
+function next(n){
+  document.querySelector(".active").classList.remove("active");
+
+  const target = document.getElementById(
+    typeof n === "number" ? "s"+n : "s"+n
+  );
+
+  if(target) target.classList.add("active");
+
+  bgm.play().catch(()=>{});
+
+  if(n===6){
+    startTyping();
+  }
+}
+function check(){
+  if(document.getElementById("pass").value==="let'sgetmarried"){next(3);}
+  else alert("Wrong Password ❌");
+}
+function check2(){
+  if(document.getElementById("pass2").value==="santhoshdeepthikaa"){
+    next(4);
+  }else{
+    alert("Wrong Password ❌");
+  }
+}
+
+/* Envelope messages */
+let idx=0;
+const msgs=document.querySelectorAll(".msg");
+function openEnvelope(){
+  const env=document.getElementById("envelope");
+  env.classList.add("open");
+  if(idx<msgs.length){
+    if(idx>0)msgs[idx-1].style.display="none";
+    msgs[idx].style.display="block";
+    idx++;
+   if(idx===msgs.length)setTimeout(()=>next('3b'),1500);
+
+  }
+}
+
+/* Slideshow */
+let i=0;
+const slides=document.querySelectorAll(".slide");
+const photoText=document.getElementById("photoText");
+const texts=["na bngrm ni first tym ee pic lone baaga chusaa vadi eyes,lips,body🙈 motham ✨💕"," edi last year birthday dhi ma vod tho 3hrs spend chesaa bt saripoledhuuu adii innkaa chalaa sepu spend chyali anipinchdindi 💜😍","na bngrmmm....na diste taggileyala undi rahh yedavaa nikkuuu...i love youu rahhh bujjii kannaaluuu 💖",];
+function showSlides(){
+  slides.forEach(s=>s.style.display="none");
+  if(i<slides.length){
+    slides[i].style.display="block";
+    photoText.innerText=texts[i];
+    i++;
+    setTimeout(showSlides,2500);
+  }else next(5);
+}
+document.getElementById("s4").addEventListener("click",showSlides,{once:true});
+
+/* 🎇 controlled fireworks */
+let confettiInterval;
+
+function startFireworks(){
+  confettiInterval = setInterval(()=>{
+    confetti({
+      particleCount: 5,
+      spread: 70,
+      origin:{y:1}
+    });
+  },800);
+}
+
+function stopFireworks(){
+  clearInterval(confettiInterval);
+}
+
+/* ✨ typing effect */
+const finalMessage ='first of all many more happy returns of the day na santhuu bngrmmm... nv hpy ga undali kannaaaa lyf mothamm aa hpy lyf lo nenu kuda oka part ayi undaliii...kannaa i lovee youu rahh😘💝bngrmm nv ante pichi rahh nakku enthala ante cannott explainuuu kannaa bt chalaa ashalu unnai nitho nakku ninnu peli chesukovali nitho success avali nitho kids ni penchali nd innkaaa chalaa...bngrmmm chorryyy kannaa ninnu chalaa badha pettinaaa adi anthaa innka ee year lo vadhuuu kannaaa nv nenu mana premaa chaluuu alane undamm innnka unte madhyalo chinni chinni sarada godvaluu chare naa!!! once again happy birthday rahh bujji kannalluuuuu💗💘i love youuuuu sooooo muchhhhhhhhhhhh rahhh yedavaa na kodakaaaa ❤edi ni birthday 1st gift ede last gift anukoku innka unnai chala unnaii soo w8 and see ur girlfrienduuu planninguuuu❣😘️  ....itlu ni deepthikasanthoshh..💕💖' ;
+function startTyping(){
+  const el = document.getElementById("typingText");
+  let index = 0;
+  el.innerHTML = "";
+
+  startFireworks(); // start when scene opens
+
+  function type(){
+    if(index < finalMessage.length){
+      el.innerHTML += finalMessage[index] === "\n" ? "<br>" : finalMessage[index];
+      index++;
+      setTimeout(type, 35);
+    }else{
+      stopFireworks(); // stop when typing ends ✅
+    }
+  }
+
+  type();
+}
+
+function fireworks(){confetti({particleCount:80,spread:120,origin:{y:0.6}});}
+</script>
+
+</body>
+</html>
